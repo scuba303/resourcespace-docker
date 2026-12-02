@@ -6,7 +6,10 @@ services:
       - mariadb
     volumes:
       - filestore:/var/www/html/filestore
-      - ./config.php:/var/www/html/include/config.php
+      - type: bind
+        source: ./config.php
+        target: /var/www/html/include/config.php
+        is_directory: false
     networks:
       - frontend
       - backend
